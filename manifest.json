@@ -1,15 +1,15 @@
 {
   "name": "جرعة — حاسبة الجرعات الدوائية",
   "short_name": "جرعة",
-  "description": "حاسبة جرعات دوائية احترافية للصيدلاني مع قاعدة أدوية FDA",
+  "description": "حاسبة جرعات دوائية أنيقة وسهلة للصيدلاني مع قاعدة أدوية مدمجة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#06201d",
-  "theme_color": "#06201d",
+  "background_color": "#071412",
+  "theme_color": "#071412",
   "icons": [
     {
       "src": "icon-192.png",
