@@ -212,6 +212,49 @@ footer p{margin:0 auto 12px;max-width:400px;font-size:12px;color:var(--dim)}
 #gate button.g2{padding:11px;font-size:14px;background:var(--panel);color:var(--text);border:1px solid var(--line2)}
 #gate #gmsg{min-height:22px;margin-top:10px;color:var(--bad);font-size:13px}
 #gate small{display:block;margin-top:16px;color:var(--dim);font-size:12px}
+
+/* ===== الخطوات ===== */
+.dbar .dsel{border:0}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:4px 0 16px}
+.steps::before,.steps i{content:"";position:absolute;top:16px;inset-inline-start:12.5%;height:2px;background:var(--line2)}
+.steps::before{width:75%}.steps i{width:0;background:var(--gold);z-index:1;transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.steps button{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font-size:12px;font-weight:700;color:var(--dim)}
+.steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);transition:transform .45s cubic-bezier(.3,1.8,.5,1),background .3s}
+.steps button.on{color:var(--gold2)}.steps button.on b{background:#e8c980;border-color:#e8c980;color:#2a1f05;transform:scale(1.16)}
+.step{display:none}.step.on{display:block}
+.sec{padding:20px 16px}
+.nav{display:flex;gap:10px}.nav .ghost{flex:0 0 96px;min-height:56px;border-radius:18px}.nav .cta{flex:1}
+.src{margin-top:10px;font-size:12.5px;color:var(--muted)}.src summary{cursor:pointer}
+
+/* ===== الحركات ===== */
+@keyframes slide{from{opacity:0;transform:translateX(-36px) scale(.98)}}
+@keyframes slideBack{from{opacity:0;transform:translateX(36px) scale(.98)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.55)}}
+@keyframes shine{0%,60%{background-position:160% 0,0 0}100%{background-position:-60% 0,0 0}}
+@keyframes drift{to{transform:translate(12vw,9vh) scale(1.25)}}
+@keyframes intro{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes logo{from{opacity:0;transform:perspective(600px) rotateY(-100deg) scale(.5)}}
+body::before{content:"";position:fixed;z-index:-1;top:-20vmax;inset-inline-start:-20vmax;width:70vmax;height:70vmax;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%);animation:drift 11s ease-in-out infinite alternate}
+.step.on{animation:slide .42s cubic-bezier(.2,.9,.3,1)}.step.on.back{animation-name:slideBack}
+.step.on .f{animation:up .45s both}.step.on .f:nth-of-type(2){animation-delay:.07s}.step.on .f:nth-of-type(3){animation-delay:.14s}
+.view.on{animation:up .35s}
+.shine{background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%),linear-gradient(180deg,#f0d999,#d5ae61);background-size:250% 100%,100% 100%;animation:shine 3.2s ease-in-out infinite}
+.seg button,.seg .chip,.chip,.ghost,.cta,.mini,.drow{transition:transform .25s cubic-bezier(.3,1.8,.5,1),background-color .2s,color .2s}
+.seg button:active,.chip:active,.ghost:active,.mini:active{transform:scale(.9)}
+.seg .on,.chips .chip.on{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+.res:not(.empty) .hero .n{animation:pop .6s .12s cubic-bezier(.3,1.7,.5,1) both;transform-origin:right bottom}
+.res:not(.empty) .al div,.res:not(.empty) .facts div{animation:up .4s .3s both}
+.res:not(.empty) .facts div:nth-child(2){animation-delay:.37s}.res:not(.empty) .facts div:nth-child(3){animation-delay:.44s}
+.liq{transition:transform 1.1s .2s cubic-bezier(.3,1.35,.5,1)}
+.drow{animation:up .35s calc(var(--n,0)*35ms) both}.drow:active{background:var(--field);transform:scale(.98)}
+.dock::before{content:"";position:absolute;top:0;inset-inline-start:calc(50% - 250px + 0px);display:none}
+.dock button.on .ic{animation:pop .45s cubic-bezier(.3,1.9,.5,1)}
+#intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,#13483c,#04110f 75%);pointer-events:none;animation:intro 1.6s forwards}
+#intro img{display:block;width:128px;height:128px;border-radius:32px;margin:0 auto 14px;box-shadow:0 0 60px -8px rgba(232,201,128,.55);animation:logo .9s cubic-bezier(.2,1.2,.4,1) both}
+#intro b{display:block;font-size:40px;color:#e8c980;animation:up .6s .35s both}
+@media (prefers-reduced-motion:reduce){#intro{display:none}*,::before,::after{animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -227,19 +270,22 @@ footer p{margin:0 auto 12px;max-width:400px;font-size:12px;color:var(--dim)}
 
 <div class="wrap" id="app">
  <header>
-  <img src="icon-192.png" alt="">
-  <div class="nm"><h1>جرعة</h1><p>حاسبة الجرعات للصيدلاني</p></div>
+  <img src="data:image/webp;base64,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" alt="">
+  <div class="nm"><h1>جرعة</h1></div>
   <button type="button" class="reset" id="newpt">مريض جديد</button>
  </header>
 
  <main>
  <!-- ═════════ الحاسبة ═════════ -->
  <section class="view on" id="v-calc">
-  <div class="panel">
-   <div class="dsel" id="dsel"></div>
+  <div class="panel dbar"><div class="dsel" id="dsel"></div></div>
 
+  <nav class="steps" id="steps" aria-label="الخطوات"><i id="bar"></i>
+   <button type="button" data-v="1" class="on"><b>1</b>المريض</button><button type="button" data-v="2"><b>2</b>الجرعة</button><button type="button" data-v="3"><b>3</b>التركيز</button><button type="button" data-v="4"><b>4</b>النتيجة</button>
+  </nav>
+
+  <div class="step on" data-s="1"><div class="panel">
    <div class="sec">
-    <h2>المريض</h2>
     <div class="f"><label for="w">الوزن</label><input id="w" inputmode="decimal" dir="ltr" placeholder="0" autocomplete="off">
      <div class="seg" id="unit"><button type="button" data-v="kg" class="on">كغم</button><button type="button" data-v="lb">باوند</button></div></div>
     <div class="f"><label for="age">العمر</label><input id="age" inputmode="decimal" dir="ltr" placeholder="اختياري" autocomplete="off">
@@ -248,18 +294,24 @@ footer p{margin:0 auto 12px;max-width:400px;font-size:12px;color:var(--dim)}
     <p class="hint under" id="agb"></p>
    </div>
 
+  </div>
+  <button type="button" class="cta" data-go="2">التالي</button></div>
+
+  <div class="step" data-s="2"><div class="panel">
    <div class="sec">
-    <h2>الجرعة</h2>
     <div class="f two"><label for="rule">الحساب</label><select id="rule"></select></div>
     <div class="f"><label for="val" id="vl">الجرعة</label><input id="val" inputmode="decimal" dir="ltr" placeholder="0" autocomplete="off"><span class="suffix" id="vunit"></span></div>
     <div class="under chips" id="rng" style="margin-top:8px"></div>
     <div class="f two"><span class="lb">مرات باليوم</span><div class="seg" id="freq"></div></div>
     <p class="hint under" id="fqh"></p>
-    <p class="ssrc" id="ssrc" hidden></p>
+    <details class="src" id="srcbox" hidden><summary>نص القاعدة</summary><p class="ssrc" id="ssrc"></p></details>
    </div>
 
+  </div>
+  <div class="nav"><button type="button" class="ghost" data-go="1">رجوع</button><button type="button" class="cta" data-go="3">التالي</button></div></div>
+
+  <div class="step" data-s="3"><div class="panel">
    <div class="sec">
-    <h2>الدواء المتوفر</h2>
     <div class="f two"><span class="lb">الشكل</span><div class="seg" id="form"><button type="button" data-v="liq" class="on">شراب / معلّق</button><button type="button" data-v="sol">أقراص / كبسولات</button></div></div>
     <div id="fl"><div class="f two"><label for="cmg">التركيز</label><div class="pair"><input id="cmg" inputmode="decimal" dir="ltr" placeholder="0" autocomplete="off" aria-label="الكمية بالملغ"><span>ملغ في</span><input id="cml" inputmode="decimal" dir="ltr" placeholder="5" value="5" autocomplete="off" aria-label="الحجم بالمل"><span>مل</span></div></div></div>
     <div id="fs" hidden><div class="f"><label for="ust">العيار</label><input id="ust" inputmode="decimal" dir="ltr" placeholder="0" autocomplete="off"><span class="suffix">ملغ</span></div></div>
@@ -280,7 +332,9 @@ footer p{margin:0 auto 12px;max-width:400px;font-size:12px;color:var(--dim)}
    </details>
   </div>
 
-  <button type="button" class="cta" id="go">احسب الجرعة</button>
+  <div class="nav"><button type="button" class="ghost" data-go="2">رجوع</button><button type="button" class="cta shine" id="go">احسب الجرعة</button></div></div>
+
+  <div class="step" data-s="4">
 
   <section class="res empty" id="res" aria-live="polite">
    <div class="label">
@@ -300,6 +354,8 @@ footer p{margin:0 auto 12px;max-width:400px;font-size:12px;color:var(--dim)}
    <dl class="facts" id="stats"></dl>
    <div class="acts"><button type="button" class="ghost" id="cp"><svg class="ic"><use href="#i-copy"/></svg> نسخ</button><button type="button" class="ghost" id="sh"><svg class="ic"><use href="#i-share"/></svg> مشاركة</button></div>
   </section>
+  <div class="nav"><button type="button" class="ghost" data-go="1">تعديل</button><button type="button" class="cta" id="again">مريض جديد</button></div>
+  </div>
  </section>
 
  <!-- ═════════ الأدوية ═════════ -->
@@ -328,7 +384,6 @@ footer p{margin:0 auto 12px;max-width:400px;font-size:12px;color:var(--dim)}
  </main>
 
  <footer>
-  <p>أداة مساعدة للصيدلاني ولا تغني عن المراجع المعتمدة. قواعد الجرعات الجاهزة مرجع مبدئي، ونصوص FDA مجلوبة آلياً، فتحقّق من كل جرعة قبل الصرف.</p>
   <span class="credit">إعداد الصيدلاني ايمن سامي</span>
  </footer>
 </div>
@@ -340,6 +395,8 @@ footer p{margin:0 auto 12px;max-width:400px;font-size:12px;color:var(--dim)}
 </nav>
 <div id="sheet"><div class="bd"></div><div class="sc" id="sc" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
+<div id="intro" aria-hidden="true"><div><img src="data:image/webp;base64,UklGRrYeAABXRUJQVlA4IKoeAAAwYwCdASqgAKAAPkkci0QioaEWOubAKASEtQBf8eFmb3AeyLXv8j/c/8B/tvYp2ddU+ZN0t+ffZ9/p/Vj+ifYA8cP1f/uv6o/2Z/bD3nP+F+yvu6/wHqC/2//EdaL6CX7b+nH+8Hwyf3P/qful7ZOl+y0OSmKz4789/jP7f+239y9wz/C8aHWHmV/MPvx+u/Nb2T/3/jb8Sf6/8wfgR/Iv6F/lPzN95P67verVf6j1FPdH6v/uP7d+6/+M+HD7L/Vejv2N/5XuBfqp/rPzh/ufQn+gf8D3Bv6F/ZP+F/iPyd+ST/s/0H5Z+7z6S/7X+m+BL+bf2H/h/nf8ansk/dr2Zv20bd/UYm0RO5J2lz8/NAnRYLMMbYPKGgIYKGjDlD96BF0yWe48JEgc8VvkPVVPBlmWQpWmQuWgjCjG2HCnKawyg7Fx+46mtWPMFHb/9z8OHdYoxOcDuBJNO9PZfgrLpIJGDgjBtepcb+ZnpWsc0UdO7DkiWw4X4+kAwfjMdlPdEVqcAKd3euOLL1qNY1M3z7twbIGIBVgwzPCQk9STlPXEXNus2KX4G1RfJNpZ5BCjbo2YkZEoR1TYe3DJzhH0LzzWjkMMPehm6NkN/vSb7JSS3puesi59g/SskOU9MQ7J3cHNeHXLh2+mzhaLDqy/r34Zkb49Fer9yWE1IfD9aXWrv3pnNYj8dCW0hGMQSUYbxKWKKPv+v5D4fyG8EmM/7kYoweiz/GytLu+cKPa4N15ShZrazSQ/8Nt/0T9beqS4jeXFyjccTyCznymnPeoh5VgUp/Gb3NCrLEiwjLlT6oNR9v9Wz5sp0G21J0Ig86B6S3W3EC92Y0pzNsIlvb7gT8kFLqL+zNlVVp4d/kmyfJd2ms+AxxeQZPtOOI9Zf2pRHdEvUmbyxUGKB3mLcfQvu/UNBhvGMEQeLeZwZXHmNZ0Mpz6HU6SF4eagv0WvVFkyZ7I+/1/R0O6ug9IFJCagEeCUzRmpBqL+KcVoUYDC6d7L/Qketf/MfKsQylyOAGXjMVxLn9hMAgu/eXXKT757KhsWYf2xBHjMSpFY2jLBzcGAAJWUqaPtUu8nBPNGzEhiGou95LZ8LX/+1R/7VH/txLdK1kqObgFt1m7wGIyXFPU0LGYNHbh+jVjE8U6L/Yun9fqUn+bOFneLm7sCO+1NSNbiForNaincYk/a64pHZGVKSmil9JC0VX4SE293DABcX8Hj0Rr7vcDp04/3ku0bTXxf8aBx9ULJasZ3y2GVU0o+l4/m8KJIpmLATnDWVluIiLJzkrGCVNcPw7ZUwqIFmiS8ueUgAilis2OOnmmsIoA6fde37po5Wj4raBm6dLF4Afmvy82y3WdD7v4bEhDoKEKVRbZCxi7KBzq8GnjJ7EGODf75rbbvOeq59cJrKbKR7/g1r1+i1sYD9OOKh4EG4PIjrbolzGILG0CKrIsHp9u//Pj/S6vL7yrwxUcqQCoBUuRAq10s9XvOqKg7GQXL7pUy6U5xJpBufrxoFpq7Dry1su4JTIOn+pwbJXQKh4hcxGTcW7ObwG2NFWtZEKdTH+fJAHkmtH+3QhxKt8mm8XOjvFUw1SBMckpiPyHngOj7xMhv91aTlA4u+EKNh6gpvo2ry3k/86u4HeypMnguGyY+yubkhACG9nVXyOinHUyZ5nIOt3AeeHUnOUslnyF8qbsrBeFMWy7ndQfEWsx+TbsiiwaXhhl0XicnxY6In0q2RFFYR/zABzN9j6X/Ed0MsI3R4ILR97rIpBBPu311BQdBquK4ukzMluAaUzFE28D95pP5sL6r10FEGRul5LcoI2Wl3qhCRYlke9RPyqsMe8g9dnr/sTqnMrTYxR803mjcqgzrEzAhgKS3Oi8+yq05psU/41GhBQH8nGOHTcLaV/gm9Pr3pSqlK5xNpCTFScS/H0tqiW/BeaOzQcGQE8JuE3PDkSKZ6pfAbHwGYulFwFfpB9VAyH8aXz/bS8+qD/AGBsrYSGZRzZ2v+hjXTBxunBpy6cgpGpL80ITlawugRXDI54UikRwxeVUwpdWFI9mRq250YB0+Bok2zd/tel8If5oa+35zoGd0HwxAjVJOMeMoTYD8XtqNysQSAEPgeorulAES3R2G4Qdt8puqO+b+XEN+oeAfzuVG4qpsBZLxxWrM8SCSixRL71ttblHOVjiRzAosBjFABiiLVTM24YObDXg3QbPWk5mJM+luFTClOdfIPrFQIQm/K/i+CAxRDcrA3/qQ8ZmKziqkHutxVVfaP2li1EmywpRPp57KVmLvYSvSxsDK77JhE9BRT/DirXW+9/XxVyBcZtr6/QEJkE0ZD0sgdzqqbEJHYrtJ8VBKE3hhxjY38mG4dJBSTDrbZ6/tgyl7/qtQhNG+7PzDoH/nUc72KUC85keLtogm9sXkV1qKCXDKSewKnZMwYMn8/3GIBgxbbngbFq5dAUroH9+Hk0+hU3AWkt4M4M/HHD9NK9qnaen5XruqB+oJ4FNhY+MUSy78ErNSTiQLTuQd44+1hfYQEuP2C9ub0jF/TjvDAl0V8DFeuJdOg6FjruWsSNQEKBtdt/4ykG08mvLe7Azr7cRBhX6E2/ydOJfgPhDVcS3eXfD1L+nMRInTl5zpbprUfR8leneYzswzRS3C+hriOvq9A82k8VWbcjpON7xwTBB28aMicHXsbg5POBiuYq2U7TMWlQ8+X1OR5eDsMpLX8eNToNDG6610y2n+F1nuUjQdJsXeu9c1Defy4RWe7/ylGtaxEUNSJvIB77815nGlI45+m0YVCFLp29bEMP76ge2fGgj/WG/8IlloNsGz8Eu+ZQgvNLsRyqHVoW8BQV8Wr/WCIbiTkcI/zi4TiUvgwOLWL7pbVZLExwh/XwG/thUymG/fuBNtnEnv67yM8SJegMjUyT55kpwU7EV1TmLccMBvyDDA+KnaVFB+XlqYkK+yfoe/bjLAzCEVpf6Ky8nA9/hPhST90arXuAmw10EMNZ9IHwV8YtMP8ccoM1M7+Wd1Z2B1k4SdYiX8ygFd0AawhTOBvrrxpP41ZOGysb+Ar2Sdn2kCkChxxczvQ+0pwZHxdgP3ZKvwfRDCDxpxCiyV99mgSRocouIsUf+vxJZGxehsUkIX9XkSoLTq7KIj5YXP+dTeh3d0fpHiWOBFGmAFqf/gF/vXfuZIyRzNvmDaxjMGS+gofwcvpvjxdna3lRIo/u1ZoHjk3/swSxZvHwoujY0aN8VdZK7rHTPlIictP6LPPfxhzyeoLX20nAE3ghbIKMqSMPW5+yUO/v6nDHBDbFwmr0vhq7FnHcO+Iiye63rtekn0v+ogIVIR5GHm8VtBvNYEKEWGHvAa5pPSyFHiUYQLJYAWTHtEUtoUw0r02VHMmPVhOIHc9HwBz/4d5JYFpRLNRfYxvyFUzAKNgbKmq+ppbmmf0bkZ/8nvUQeFv38prWX9bLyvuAwRZY1zPSHI1+6W1PIALDGjsNG4a3XMLn6GFi7wzdmo9KzB5hW0toexHtPJRe/nktosNUe9O5rUjZclZmgI4/YM6/xOpdnFQC/Z/dJy8aRozI+V+L8fr54MGUKZH/adxxRvI6a7l9xrIwWAXmA0uOt166rdpW3ijFfOMveJwyCy/AmkgZieJmSqIDIH/0aGqlBX3cupULAgDSfhl9c8cuL92TF2UYKNfZJavHJ9r+7Uq6KboFs+x+WwlBxrU8yh1v7DpiS8TyVefx9RgsfhlgaMnHCUelL/fyMXYtdRQd6ERuhuf5h61KQ9amGcjgWSEhgZMFvm8RsA8yj/ZMw2bjVdtxTlfATviHkyM84NGavK0zdsgQ//E8JdzvGaQYcenJD7lLOOGuy7ygX/cVkzXNVKVwI6MsIqA3kzKh8y6XNsta3yVEx6dKlqLmvrWImIn7kCLEHhT/hBR1bxFdPJ9t6PblMRmqWUwOlBEV204fq2SQpTfzLvc1a6Ufx+LXHFzi5uJXGC0Umuz112BxgwGSZz4nFddjIUio2fbJy0IPOCVe/DYwuan63XWjUc7zfwDBuv0sV8ilWs8+bOs6oKlzeoMo3K33tKxLbQiVEfA8gHq6zNJIjxb1UbaH0OOGRfkL+EcLlqK231aCSJ7lIn6DRvzc70vDSIrBKCWg+ykN9RFngWwRJx0Lnk10jSRA0D0HbwbQSx6MIM/6XsfAbNql44SPR9a+/pj710ApJmt2+hCpJD8DcLTI9lf0m4Whz76qqhfvLTg4x5rIeEAGA6HAveyTK7EA3gAXNZhbGuW/dqYZcry/owSfH0X4vtE8H/EwEoZupL61MUaMQnStHeE0bL8HhwQ+X5YKJYmaZflm6FpBQYbhqg1RCvA23dkaJ7i1f9TVQTivuTq1kE/q+cPvL1LbEsYBu7GpD+5Mw3LXu74KpS5LWQHbyBWvAe0QPldMsWy1f6S6PxkD2qfaXwk1VgrmUVChmKcP1PrPQDQC5yeZQUrFD6Pg9AVoa9eulPhPdLflhvx4Nc56in+DaDn07xTjYalVtY+GLIIDm4KpDpXByKlw/GHD7//w8wdSp8u1qi0o75yvgo99acqCLgIQ8lPtlj2nYMsBaDbcs0qY9n5W3MoH6cc4H4srbr0V/QY46h1F/7LzYWcBI3QB5Csqed5uQjDqVYcyEC+NvzKNxdF8+Kh6py9fjws61eopSR5rkhp7Lyh+Um3+OLt0EII3bm136Gk9PWvDKEtnLRTtq80P/rKrSiu3gkTqfy3S6aPozffjROPJl81zFGNhOniDa2bPt16MZvAh9/haMjKFTCCuBkRBlU51KhUxZ1kmFgb0t+490OLXhv5bD54/XSsftm0A1XpA0xLTZUjzRONnHJSL9/5c5ligZoV4H2WbBQUEBnHXpsa1TSac6totwxKofHvBo+QOleAc3urM8+jJUwHmqca4TEtVcC3TYfnOv4TlrlZ3pZHZ+x+78pO48X6r4MMGZ/OH+3XDFlkd0JqZ8HAM8M8RpceIIgB+T0IYuB9vSj27CUF+nklHqopSvJJeA2Qhzje+haQCHDbqAhTTQp/XLCDdO8zrHcrWqI9nHuYP/yF7CzY0xJh3mbQ9r1l8XnzRVMDLPv2z65xaf6DudYWB67p9vU7UlKuP5c+yH0opg7rA1h4UtBwW37mjkZwF8KBPxB6ZJ+NPrRIbhiNjge4XY1rsfsY2atd/HP5sg7wHU6DCIfJR9zq/ALUYXOjTwHnMYn5ecXFCxDpB887p6W2A8OZNluB0y6oG1LGScjyyY5hQGMe2mOoJJAf3SJ1ru/N09T5XPLDFQ0+BST3aZd7gi455UeeAF+5oC9LDNvkcyfwAj7b4Br+1qBrZz1qs+2lh4fnLJNhoRHlGCprjULEFUDV1mH44LjnxKWEIxzzpQ/2m1e68aG8dNl0lQ3fZGhxbW+aLJuDFvHHmH289T+Lg1GPIgVLxYQoNbWuxJXdPq+dQbFWVC3AZzsz6CDhdM9h7iE26OCrC+hql2ConqEv20bQWTdXKSj4FQt+FruphYP32LgYnJ7Jc8vFfSUZ34G4l34F0vWy9CzRm5gxCTPAc6yaT9fo0Tikxkf37Lgs5N56EcdmF1VSXdGCIa1abeIVGsxmMsHRmBmBgY0Ix2NUWVyyy+XhB8iKNz50xEgjKiEwmMOf99PW/KcJIA1HfV/OsObyi/JzH19A+4om+EoNw9sm5K1F0mu0j2AVvbwxZssq6iOLezoO75w6ATbYoDeKjYNB/A+/yXdx0dbQXtC4bLnbwmTYPZL+FsYHgmt/J2bOXEm5rTBKGFmRCciGYaSxRyERayC9Vvg2sYBRi2WwxtAdk/kwIla3e9dCrP1N5sOSds/gTGWduXVvssN1wEUjWhWs5FO7Bpdmj1TJH6YD1Tp0J6SP/gwOlKZqzqDnv6Tz0M+8eUlTvbc+Chc/2IR0qh+COmhs8ccMFgWwoOZfoxrftJXJBo4G2kj/FAd88VBucDAWmH5LfLB5mVD1+2AeD2Il0TCT7g5m8Y3UxGhGN5V8BOh8/2R1HlRmXRPbFs1B+44jJj/b7u45LUfzhTigJL3xHv4HdiOHvq/UWl5KD3ovwypBVt1rIsxMK51kYK8wq9AW88K38L/5rkl2SomWMs3VfFNJugfljZY2+FTZPjjLnqwwMcKq7mdK3ShV4CULA/A53sqDEAeWakRci7BXSobE2xX/aacM0kxlnH6bIamDvPt03q5A4fZXLT7JIsv20NayXMF5Pi4EPRDIaqir3lkvweC2hQspjmAEiC2TOwBohfT+QlS8vYEGKWllvkT6ITCXZo/QbTjUNQcGX6l0VntddxJ71u53y93qomek3NM+L+Yt25YCXdSqV1AzS4hsgfSp9vaCXes3VmRs7+xJttiJAoqI9Ag9FukCDvlFPU76qXazYOoP8dMMcLMDLuzW9q/CWzF+/K+N7KQNooWk/4SmCj8PQgK6cUu0ER9/JdckbDhFAYwftrbetmZ9S5kaMSrJBfFvy4jcOzYQep0GdPoaHWoCeb437ndmQC/sFmrgTmYGtp88Qp71zVZg9YWYhDhivwsR/7JRU1X0+TKE5tNyGUCG6mvEgsKMfw8VSQEOhdMR+RB+dykJgqsAze6YmbYtBYb0rumGPfqx1hrCBqfYy1FpvClRezeBLyMIGGAipoon45EnjD+Cs9QOurpqkc/VPCR6ObAWiE9Uve/GfwY1E8cLcR8CTAykHOe1nfnabQK9fcnWyiUR18nwyvWZYvVOzpGngWk4Qev1dA/89TXnblghsJILQWSwfMkOj/rEJ4HabLx/wUKPQ25cKn64MdJoTfgcmG0o/hmvWzv7X0sFGBBIQuiRttcX44u2p1ICcgNJsIjYNs+rTJguQrJN7qYfDlIaRZeW0b4lFETIteXLG2HDRbCGBKCwNtna2sa5udC/axPLZKIdOwXey5fE9T4i502lxtdmH/kY/V0qphU3yeN8t+zHv9Qc8yTKnhGtDLPKX/gyhDqXQdPQD9ZOIc288HpMxswgZof+Ny9/kvLlTofQbPUnarEpApR2ezA28xJYZH1LiKuzBLjUh3ZjQSh7FJB6KAoiqwYg6e/vxgJLV9n/ipzmxmYc/2EjBBzBCLQCzTjikUXX3pcLcyD5Pg7sKomfpmueQUopdvE1Dc0N0yUkg4EsJb2g5pQ8n0aWPqPeZVIKNPLW5PPid0+Yso8opZA3sjc5g4eQRr/TShQtQVCSsJUJmZUZMdjOLcV8KMRZ22R2BKjoZXsUojrOSJGuKtltbVlw+cGibqv6ToBTzVl+707eeYiuLE8C/xOGfvHiD992+pAbGRGbVmqN+uIRcFqr37TuRFGm/tYGdN7NLrkotgp8pgrzPLmQYrYiqmLcfJe60sO8GL6hiM5UdUX+Mg+I/Xz9zuvY+2wxSB5Rmw+a6pC4BHhhG+P30iLqE4SuEGWCcj19j013x75+gRqKG1wcpaos7Fvc1oQOLsZKp45XJH1ACOYoZszTKJFZ3KzlPBN5nQ4lRN6ueUp2RB+DWADRMOM+vHXD/AXpWv+sJ6fLthX5gahOs2ij2xq7GYVJPMtmltlEbwSYeU88xXkLD5Uf5G1T/VketwShuJ4e+bVqTvzYqvGEEa/EImIxxCzTPqmrii/BY/ZwsIdxsd63dsBW12IhIVaVQY5f+umH5lHOEnbBAs2zkndJSVmVEF7V6V41wOVIKT+F53Q26wy/vTPpFBFIPxH5U6xTYgY9jxkIYFB48wEPCk1GIpRHRdN2eoMCG6XIOPumdvVOUtd8F+zqenWa+twRaEidaFqkUAeZkjW7pH2AHTqxbfW5SSEkkiJj9VB6CEJHaXIdNePCPTGeqp7RaL40Cqb8WnhFEMmKeWflnZznpvREbAhCORFZX1WkmE3hXpGF8a+pxosp0FCnfNVRhCsWnQe5KASmS7JrAhfkcCLlbWg0YaxCHz/Er6vjE93NI/v3xSmFcrWnTFJOAGQONRruYu1yVNjoY8VXRz9ycERq7RQEgoA+orvhtCPza3NzBqerzava7gC3LN5qqdw7fe2zRyNAgf8WvB/6csEYS93avfCqUdxTF7YhptBuDup0umC3n+kqt92GBZ7bxHDq9lNhmgEYSSNk95En+Q5ngm/twvZxQv5WIEFDmkHty+wgPnhQjj1b4/rAChUGu9yb7qwa8yQgAgNqFhwVxXDjGXJd+i9da1HWq+euq78VX5jSvAiBZWL5OTTs+MH9leELc+p5+0aS+QfJ2Me4E/5jTxJoABYx5odyvYnuTp1LOIwIc1D08jYPf2Gl821fQilx70zS5X8gaqE/5K0gUJgQyH2Frgtx0VqFS8TXf4QP7DinVsNhr5UoVcp8QPbxV/l8btIARZLbC9CbmpPZa3ssvII3EjUh9mG68nntR/r56onlL7QtcaPgo/15hLtgQl6IY8RA4gykZhqAkFMfVvdmmQrGszuIjES3kBMUvAfG54u/P3EI7H4P6EJbglsKRozfuAsdjKTJSpLyMcRFuDS3CLQEsZfFw8IwaHNNx6wXvNsW2umg/mbKXs8oGUCYq8vMIYP4KLWTsUe/jmSHI9BdBo6wQXVJb5+LqM7mHXrVwjhBrGcPkZsRxGm/BkxZti4H7P6crXOFowCjK89hzaQ5GX2mPdf3fzLWUyEEagOwcZNv7WPrIL9WUwcN431Vo9F/T3zzMCwzu1gB9WaKlyyJ+8FXC4oOx4CggbP64UdwFl3PZCSTtb5R2Dr8l7zPlD1/Icook2820LQqjpC2WL2dD+Y1Y8/9B/duPuDDU98Gq2BlMUbG08fH9EYV6s/tFsl03X4x61mOb2I76K2MgqPsVypBJaJ8xad4b1Do/qmNAdWS0YCVPbljU3H/rqdGiRdYNL5uYUIfNkBt91qnBEywv1B0ClL5PCZzXYQ6+UVUv/AgGp2CWBJka1w/VIIKw01KpphmLziBbURdQ1CXXXk3IMdsSsXO95FprpCzDxEUc8FpDvjW7lkpS1Eh4TV5a8yzGwW/x8KrT/SpSwCwAIPwVJv6WvzHIF0Gc4qyFUEzQ2BNxjQSyhaLQuPPfXAx02Emw4O4wCdAGC2mDu++I8kPPw3kYHrM/ErkozEE7apWelr8qkeHQKzagFWYX8RqEqYH6DAXxC8hyZvNj4q8ET2ofpxu7le95nwBvVk9D6OAY/ZAoNTsW4Dmz4t81f22HFRxcgE2KsnKK71xSgtrjAmxfOiOCX5YgdOUAwgdB7WbBXdE78TVwOyh52ZcA1W3Qh37LsWHb1x3dJQyGLNv6aUdV/Lr4h5bJxIa39oDbhNVZ+UdzNQA5i5rbtHhfFnITIkr3cGm6cQKlXMNogLplQYgJfYF+6pZQZslHlaDU/iqe71oRH/If+Xr7fyhFE6LGhKh3PrNI1UuphgHhwRMmvHVLt6lV6fFnmqeA1EPWfiDqfrkRKrIxFn8DY9YYs/1/C/1R3zuJxkPg7rBzfRStrL5ja9I/rM2QsbME4owfgdfamjdIhYqS4MGn6SUWvEB4xKNQZAGIgwfwy2kdMy5dYl546HNu9f/EWr9hqY3ZUcyjEZOFlv672mwwNho8nJ8h+Svsicw8p0jekrFhNeNWTMMbzOTGnQUVggHa7JSoliKP/E1Ab0Y4ZbuwmY4JjrCZnUKdy8gBVBHvgKHW/SM7qskKpUYShP3cpF5OOYGJyJ49vkPZvrvaj0LEZXv43fFfJrlVL/jbFPMeiAUOcfkmuGfVD9ONPJlUG0SJXUvOSp0z3wiFVaeABSu0wx8ODoy36ok7BBGsT6sEOURZ+LwG9ANBebcgETbPW8kC10OHLAfy0Kr3uT3soDhWmXYkaf75AkvaBv/pcpCdP4XUx6opvegjjZTZyR6VwbWZ+u398cAYYJpQka1C4eDq3JLFi2h1qUb8jJe0FakdFqxtotUNdJE2KP/m7MPJyAfpm7uHFzZxQxFR0iBW+mHXNzy3qNg24QYvRHAlCFsmj4rnPeW9hcP+ewhQi+bv6Jgs1V/6r5o+PlsOG15tGwEwFZ910kfFxtVA+xGi/c5xayIZC7eWwCb4VQEPwFhP5Y6M9rAF4uF4pOrrNOG8sGWD9t4ZVxrjpcefpzE+GFYYXqwd2bFk8spnJNJMVMoF9/2PNJUSqbkSsNPfPqtmwQodX7N5UVrI4mxTnZypsgPWnNOgn3ivsYA5CLFndsbBD58SnetNLR4CxkjrmBUOrrlzg5fzB0CEZSsHM5NYUjY6rPC9+egnIKPq68etyv1/GijKQg/zgb+RenBt1Uiq7wFBQH2FHmXIzPSOrVNGFeQxxxSmsGhBiqqcj5hF+dwxd8Dqkv9+Zjht5Hl5wYZxQyOnDZEO3o6XKF66dP9Xv1ZsntnXuqO7z0AAc4SbJyHFDssh/dtq+vxqG4MgE8DZeAEYqCUVei+pv1SHZyjs13Tvp0YxsW64wr+oftpgeNSY2DLGNpayXz7l1s6zDh84cfJtQJMvm960+zobpHMw+m/H9TAzB+p8FhyS/8aAAAAA==" alt=""><b>جرعة</b></div></div>
+<script id="fdadata" type="text/plain"></script>
 
 <script>
 window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starter Pharmacy Reference (compatible with build_fda_db.py)","drugs":[{"id":"acetaminophen-otc","g":"acetaminophen","b":["Tylenol","Panadol","Adol"],"f":"LS","o":1,"n":2,"c":"a"},{"id":"amoxicillin","g":"amoxicillin","b":["Amoxil","Hiconcil"],"f":"LS","o":0,"n":3,"c":"a"},{"id":"amoxicillin-and-clavulanate-potassium","g":"amoxicillin and clavulanate potassium","b":["Augmentin","Amoclan","Klavox","Julmentin"],"f":"LS","o":0,"n":2,"c":"a"},{"id":"azithromycin","g":"azithromycin","b":["Zithromax","Zomax","Azimac"],"f":"LS","o":0,"n":3,"c":"a"},{"id":"cefixime","g":"cefixime","b":["Suprax","Winex","Fixim"],"f":"LS","o":0,"n":2,"c":"c"},{"id":"cephalexin","g":"cephalexin","b":["Keflex","Ceporex"],"f":"LS","o":0,"n":2,"c":"c"},{"id":"cetirizine-otc","g":"cetirizine hydrochloride","b":["Zyrtec","Alerid","Histazin"],"f":"LS","o":1,"n":2,"c":"c"},{"id":"diclofenac","g":"diclofenac potassium","b":["Cataflam","Voltaren"],"f":"LS","o":0,"n":1,"c":"d"},{"id":"ibuprofen-otc","g":"ibuprofen","b":["Advil","Motrin","Brufen"],"f":"LS","o":1,"n":2,"c":"i"},{"id":"loratadine-otc","g":"loratadine","b":["Claritin","Claritine","Loratin"],"f":"LS","o":1,"n":2,"c":"l"},{"id":"metronidazole","g":"metronidazole","b":["Flagyl","Metrazol"],"f":"LS","o":0,"n":3,"c":"m"},{"id":"omeprazole","g":"omeprazole","b":["Prilosec","Losec","Gasec"],"f":"S","o":0,"n":2,"c":"o"},{"id":"ondansetron","g":"ondansetron","b":["Zofran","Ondavell"],"f":"LS","o":0,"n":2,"c":"o"},{"id":"prednisolone","g":"prednisolone","b":["Orapred","Pediapred","Predo"],"f":"LS","o":0,"n":1,"c":"p"}]},"chunks":{"a":{"acetaminophen-otc":{"g":"acetaminophen","b":["Tylenol","Panadol","Adol"],"otc":true,"ingr":["acetaminophen"],"rt":["oral"],"combo":false,"liq":[{"mg":120,"ml":5},{"mg":160,"ml":5},{"mg":250,"ml":5}],"sol":[{"mg":325},{"mg":500}],"rules":[{"k":"kg_dose","lo":10,"hi":15,"iv":[4,6],"mx":1000,"md":4000,"p":"peds","c":"h","t":"Pediatric: 10 to 15 mg/kg/dose every 4 to 6 hours as needed; do not exceed 5 doses in 24 hours (max 75 mg/kg/day, up to 4000 mg/day)."},{"k":"fixed","lo":500,"hi":1000,"iv":[6,6],"mx":1000,"md":4000,"p":"adult","c":"h","t":"Adults: 500 to 1000 mg every 6 hours as needed; maximum daily dose 4000 mg."}],"peds":"Children: 10 to 15 mg/kg/dose every 4 to 6 hours. Maximum 5 doses in 24 hours (75 mg/kg/day, not to exceed 4 g/day).","adult":"Adults: 325 to 1000 mg every 4 to 6 hours. Do not exceed 4000 mg in 24 hours.","dose":"Acetaminophen oral dosing: Pediatric 10-15 mg/kg every 4-6 hours (max 75 mg/kg/day). Adult 500-1000 mg every 6 hours (max 4000 mg/day). Always verify total acetaminophen from combination products.","pu":"Consult a physician for infants under 2 years of age.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}},"amoxicillin":{"g":"amoxicillin","b":["Amoxil","Hiconcil"],"otc":false,"ingr":["amoxicillin"],"rt":["oral"],"combo":false,"liq":[{"mg":125,"ml":5},{"mg":250,"ml":5},{"mg":400,"ml":5}],"sol":[{"mg":250},{"mg":500},{"mg":875}],"rules":[{"k":"kg_day","lo":25,"hi":45,"f":2,"md":1500,"p":"peds","c":"h","t":"Pediatric (mild/moderate infection): 25 to 45 mg/kg/day divided every 12 hours (or 20 to 40 mg/kg/day divided every 8 hours)."},{"k":"kg_day","lo":80,"hi":90,"f":2,"md":3000,"p":"peds","c":"h","t":"Pediatric (acute otitis media / high-dose): 80 to 90 mg/kg/day in 2 divided doses every 12 hours."},{"k":"fixed","lo":500,"hi":500,"f":3,"md":1500,"p":"adult","c":"h","t":"Adults: 500 mg every 8 hours or 875 mg every 12 hours depending on infection severity."}],"peds":"Pediatric patients (>3 months, <40 kg): 25-45 mg/kg/day divided every 12 hours for mild/moderate infections; 80-90 mg/kg/day divided every 12 hours for severe respiratory infections or acute otitis media.","adult":"Adults: 250 to 500 mg every 8 hours, or 500 to 875 mg every 12 hours.","dose":"Amoxicillin dosing depends on infection site and severity. Standard pediatric dose: 25-45 mg/kg/day divided q12h. High-dose AOM: 80-90 mg/kg/day divided q12h. Adult: 500 mg q8h or 875 mg q12h.","pu":"In infants <=3 months, maximum recommended upper dose is 30 mg/kg/day divided every 12 hours due to immature renal function.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}},"amoxicillin-and-clavulanate-potassium":{"g":"amoxicillin and clavulanate potassium","b":["Augmentin","Amoclan","Klavox","Julmentin"],"otc":false,"ingr":["amoxicillin","clavulanate potassium"],"rt":["oral"],"combo":true,"liq":[{"mg":125,"n":"125 + 31.25","t":156.25,"ml":5},{"mg":200,"n":"200 + 28.5","t":228.5,"ml":5},{"mg":250,"n":"250 + 62.5","t":312.5,"ml":5},{"mg":400,"n":"400 + 57","t":457,"ml":5},{"mg":600,"n":"600 + 42.9","t":642.9,"ml":5}],"sol":[{"mg":250,"n":"250 + 125","t":375},{"mg":500,"n":"500 + 125","t":625},{"mg":875,"n":"875 + 125","t":1000}],"rules":[{"k":"kg_day","lo":25,"hi":45,"f":2,"p":"peds","c":"h","t":"Pediatric (based on amoxicillin component): 25 to 45 mg/kg/day divided every 12 hours (use 200/28.5 or 400/57 mg/5mL formulations).","li":3},{"k":"kg_day","lo":80,"hi":90,"f":2,"p":"peds","c":"h","t":"Pediatric (high-dose AOM, based on amoxicillin component): 90 mg/kg/day divided every 12 hours using ES 600/42.9 mg/5mL formulation.","li":4}],"peds":"Dosing is calculated based on the amoxicillin component: 25-45 mg/kg/day divided q12h (400/57 mg per 5 mL). For recurrent/persistent AOM: 90 mg/kg/day divided q12h using 14:1 ratio formulation.","adult":"Adults: 500/125 mg (625 mg) every 8-12 hours, or 875/125 mg (1 g) every 12 hours with meals.","dose":"Calculate pediatric dose strictly on the amoxicillin component and match the correct amoxicillin:clavulanate ratio to avoid clavulanate-induced diarrhea. Take at the start of a meal.","pu":"Infants <3 months: 30 mg/kg/day (amoxicillin component) divided q12h using 125 mg/5 mL suspension.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1},"basis":"أموكسيسيلين"},"azithromycin":{"g":"azithromycin","b":["Zithromax","Zomax","Azimac"],"otc":false,"ingr":["azithromycin"],"rt":["oral"],"combo":false,"liq":[{"mg":100,"ml":5},{"mg":200,"ml":5}],"sol":[{"mg":250},{"mg":500}],"rules":[{"k":"kg_day","lo":10,"hi":10,"f":1,"mx":500,"md":500,"p":"peds","c":"h","t":"Pediatric (3-day regimen or Day 1): 10 mg/kg once daily (max 500 mg/day)."},{"k":"kg_day","lo":5,"hi":5,"f":1,"mx":250,"md":250,"p":"peds","c":"h","t":"Pediatric (5-day regimen, Days 2-5): 5 mg/kg once daily (max 250 mg/day)."},{"k":"fixed","lo":500,"hi":500,"f":1,"mx":500,"md":500,"p":"adult","c":"h","t":"Adults: 500 mg once daily for 3 days (or 500 mg Day 1, then 250 mg daily Days 2-5)."}],"peds":"Acute otitis media / CAP (>=6 months): 10 mg/kg once daily for 3 days, OR 10 mg/kg Day 1 followed by 5 mg/kg Days 2-5. Pharyngitis (>=2 years): 12 mg/kg once daily for 5 days (max 500 mg/day).","adult":"Adults: 500 mg once daily for 3 days, or 500 mg on Day 1 followed by 250 mg once daily on Days 2 through 5.","dose":"Azithromycin oral dosing: Pediatric 10 mg/kg once daily (3 days) or 10 mg/kg Day 1 then 5 mg/kg Days 2-5. Adult 500 mg once daily.","pu":"Safety and effectiveness in acute otitis media have not been established under 6 months of age.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}}},"c":{"cefixime":{"g":"cefixime","b":["Suprax","Winex","Fixim"],"otc":false,"ingr":["cefixime"],"rt":["oral"],"combo":false,"liq":[{"mg":100,"ml":5},{"mg":200,"ml":5}],"sol":[{"mg":200},{"mg":400}],"rules":[{"k":"kg_day","lo":8,"hi":8,"f":1,"md":400,"p":"peds","c":"h","t":"Pediatric (6 months to 12 years): 8 mg/kg/day administered as a single daily dose or divided every 12 hours (max 400 mg/day)."},{"k":"fixed","lo":400,"hi":400,"f":1,"md":400,"p":"adult","c":"h","t":"Adults and children >45 kg: 400 mg once daily."}],"peds":"Pediatric (6 months to 12 years, <=45 kg): 8 mg/kg/day as a single daily dose or 4 mg/kg every 12 hours (max 400 mg/day).","adult":"Adults: 400 mg once daily.","dose":"Cefixime oral suspension: 8 mg/kg/day once daily or in 2 divided doses. Adults: 400 mg daily.","pu":"Safety and efficacy not established in infants less than 6 months of age.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}},"cephalexin":{"g":"cephalexin","b":["Keflex","Ceporex"],"otc":false,"ingr":["cephalexin"],"rt":["oral"],"combo":false,"liq":[{"mg":125,"ml":5},{"mg":250,"ml":5}],"sol":[{"mg":250},{"mg":500}],"rules":[{"k":"kg_day","lo":25,"hi":50,"f":4,"md":4000,"p":"peds","c":"h","t":"Pediatric: 25 to 50 mg/kg/day in divided doses every 6 to 12 hours (up to 75-100 mg/kg/day for severe infections)."},{"k":"fixed","lo":500,"hi":500,"f":4,"md":4000,"p":"adult","c":"h","t":"Adults: 250 to 500 mg every 6 hours (or 500 mg every 12 hours for streptococcal pharyngitis/uncomplicated skin infections)."}],"peds":"Children: 25-50 mg/kg/day divided every 6 to 12 hours. For otitis media: 75-100 mg/kg/day in 4 divided doses.","adult":"Adults: 250-500 mg every 6 hours (max 4 g/day).","dose":"Cephalexin usual pediatric dose is 25-50 mg/kg/day in divided doses. Usual adult dose is 250-500 mg every 6 hours.","pu":"Adjust dosing interval in renal impairment.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}},"cetirizine-otc":{"g":"cetirizine hydrochloride","b":["Zyrtec","Alerid","Histazin"],"otc":true,"ingr":["cetirizine hydrochloride"],"rt":["oral"],"combo":false,"liq":[{"mg":5,"ml":5}],"sol":[{"mg":10}],"rules":[{"k":"fixed","lo":2.5,"hi":5,"f":1,"md":5,"p":"peds","c":"h","t":"Children 2 to 5 years: 2.5 mg once daily (may increase to 5 mg once daily or 2.5 mg every 12 hours)."},{"k":"fixed","lo":5,"hi":10,"f":1,"md":10,"p":"adult","c":"h","t":"Adults and children >=6 years: 5 mg or 10 mg once daily (max 10 mg/day)."}],"peds":"2-5 years: 2.5 mg once daily (max 5 mg/day). >=6 years: 5 to 10 mg once daily.","adult":"Adults: 5 to 10 mg once daily. Do not exceed 10 mg in 24 hours.","dose":"Cetirizine oral solution (1 mg/mL = 5 mg/5 mL) or 10 mg tablets once daily.","pu":"Consult physician for children under 2 years.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}}},"d":{"diclofenac":{"g":"diclofenac potassium","b":["Cataflam","Voltaren"],"otc":false,"ingr":["diclofenac potassium"],"rt":["oral"],"combo":false,"liq":[{"mg":15,"ml":1}],"sol":[{"mg":25},{"mg":50}],"rules":[{"k":"fixed","lo":50,"hi":50,"f":3,"mx":50,"md":150,"p":"adult","c":"h","t":"Adults (pain/inflammation): 50 mg three times daily (maximum 150 mg/day)."}],"peds":"Safety and effectiveness of immediate-release oral diclofenac potassium have not been established in pediatric patients.","adult":"Adults: 50 mg orally 3 times daily; use the lowest effective dose for the shortest duration.","dose":"Diclofenac potassium 50 mg three times daily (max 150 mg/day). Take with food or milk if GI upset occurs.","pu":"Pediatric use not established for standard oral tablets.","boxed":"NSAIDs cause an increased risk of serious cardiovascular thrombotic events, myocardial infarction, and stroke, as well as serious gastrointestinal bleeding, ulceration, and perforation.","src":{"set":"starter-ref","eff":"20261228","n":1}}},"i":{"ibuprofen-otc":{"g":"ibuprofen","b":["Advil","Motrin","Brufen"],"otc":true,"ingr":["ibuprofen"],"rt":["oral"],"combo":false,"liq":[{"mg":100,"ml":5},{"mg":200,"ml":5}],"sol":[{"mg":200},{"mg":400},{"mg":600}],"rules":[{"k":"kg_dose","lo":5,"hi":10,"iv":[6,8],"mx":400,"md":1200,"p":"peds","c":"h","t":"Pediatric (>=6 months): 5 to 10 mg/kg/dose every 6 to 8 hours; maximum daily dose 40 mg/kg/day (up to 400 mg/dose)."},{"k":"fixed","lo":200,"hi":400,"iv":[6,8],"mx":800,"md":2400,"p":"adult","c":"h","t":"Adults: 200 to 400 mg every 6 to 8 hours as needed (OTC max 1200 mg/day; prescription max 2400-3200 mg/day)."}],"peds":"Children >=6 months: 5-10 mg/kg/dose every 6-8 hours (max 40 mg/kg/day). Avoid in infants <6 months.","adult":"Adults: 200-400 mg every 6-8 hours with food.","dose":"Ibuprofen oral suspension (100 mg/5 mL): 5-10 mg/kg every 6-8 hours for fever/pain in children >=6 months. Adults: 200-400 mg every 6-8 hours.","pu":"Not recommended in infants younger than 6 months of age.","boxed":"NSAIDs may increase the risk of serious cardiovascular thrombotic events and serious gastrointestinal adverse events including bleeding and ulceration.","src":{"set":"starter-ref","eff":"20261228","n":1}}},"l":{"loratadine-otc":{"g":"loratadine","b":["Claritin","Claritine","Loratin"],"otc":true,"ingr":["loratadine"],"rt":["oral"],"combo":false,"liq":[{"mg":5,"ml":5}],"sol":[{"mg":10}],"rules":[{"k":"fixed","lo":5,"hi":5,"f":1,"md":5,"p":"peds","c":"h","t":"Children 2 to 5 years: 5 mg (5 mL) once daily."},{"k":"fixed","lo":10,"hi":10,"f":1,"md":10,"p":"adult","c":"h","t":"Adults and children >=6 years: 10 mg once daily."}],"peds":"Children 2-5 years: 5 mg once daily. Children >=6 years: 10 mg once daily.","adult":"Adults: 10 mg once daily.","dose":"Loratadine 5 mg/5 mL syrup or 10 mg tablets once daily.","pu":"Not recommended for children under 2 years.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}}},"m":{"metronidazole":{"g":"metronidazole","b":["Flagyl","Metrazol"],"otc":false,"ingr":["metronidazole"],"rt":["oral"],"combo":false,"liq":[{"mg":125,"ml":5},{"mg":200,"ml":5}],"sol":[{"mg":250},{"mg":500}],"rules":[{"k":"kg_day","lo":30,"hi":50,"f":3,"md":2250,"p":"peds","c":"h","t":"Pediatric (amebiasis/anaerobic infections): 30 to 50 mg/kg/day in 3 divided doses every 8 hours (max 750 mg/dose)."},{"k":"kg_day","lo":15,"hi":15,"f":3,"md":750,"p":"peds","c":"h","t":"Pediatric (giardiasis): 15 mg/kg/day in 3 divided doses for 5 to 7 days."},{"k":"fixed","lo":500,"hi":500,"f":3,"md":2000,"p":"adult","c":"h","t":"Adults: 500 mg every 8 hours."}],"peds":"Giardiasis: 15 mg/kg/day divided q8h for 5-7 days. Amebiasis: 35-50 mg/kg/day divided q8h for 10 days.","adult":"Adults: 250-500 mg every 8 hours depending on indication.","dose":"Metronidazole oral dosing varies by organism: 15 mg/kg/day (giardiasis) or 35-50 mg/kg/day (amebiasis) in 3 divided doses.","pu":"Adjust dosing carefully in neonates.","boxed":"Metronidazole has been shown to be carcinogenic in mice and rats. Unnecessary use should be avoided.","src":{"set":"starter-ref","eff":"20261228","n":1}}},"o":{"omeprazole":{"g":"omeprazole","b":["Prilosec","Losec","Gasec"],"otc":false,"ingr":["omeprazole"],"rt":["oral"],"combo":false,"liq":[],"sol":[{"mg":10},{"mg":20},{"mg":40}],"rules":[{"k":"kg_day","lo":1,"hi":1,"f":1,"md":20,"p":"peds","c":"m","t":"Pediatric (GERD, 1-16 years): approx. 1 mg/kg once daily (10 mg for 10-20 kg; 20 mg for >=20 kg)."},{"k":"fixed","lo":20,"hi":40,"f":1,"md":40,"p":"adult","c":"h","t":"Adults: 20 to 40 mg once daily 30-60 minutes before a meal."}],"peds":"Children 1-16 years (GERD): 5-10 kg: 5 mg once daily; 10-20 kg: 10 mg once daily; >=20 kg: 20 mg once daily.","adult":"Adults: 20 mg once daily for GERD/duodenal ulcer; 40 mg once daily for gastric ulcer.","dose":"Take omeprazole before meals. Do not crush or chew delayed-release capsules/tablets.","pu":"Approved for pediatric GERD aged 1 year and older.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}},"ondansetron":{"g":"ondansetron","b":["Zofran","Ondavell"],"otc":false,"ingr":["ondansetron"],"rt":["oral"],"combo":false,"liq":[{"mg":4,"ml":5}],"sol":[{"mg":4},{"mg":8}],"rules":[{"k":"kg_dose","lo":0.15,"hi":0.15,"iv":[8,8],"mx":8,"md":24,"p":"peds","c":"h","t":"Pediatric (nausea/vomiting): 0.15 mg/kg/dose (typically 2 mg for 8-15 kg, 4 mg for 15-30 kg, 8 mg for >30 kg; max 8 mg/dose)."},{"k":"fixed","lo":4,"hi":8,"iv":[8,8],"mx":8,"md":24,"p":"adult","c":"h","t":"Adults: 4 to 8 mg every 8 hours as needed."}],"peds":"Pediatric gastroenteritis/vomiting: 0.15 mg/kg/dose (max 8 mg). 4-11 years: 4 mg every 8 hours.","adult":"Adults: 4 to 8 mg every 8 hours.","dose":"Ondansetron oral solution (4 mg/5 mL) or ODT tablets. Watch for QT prolongation with interacting drugs.","pu":"Use with caution in children under 6 months.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}}},"p":{"prednisolone":{"g":"prednisolone","b":["Orapred","Pediapred","Predo"],"otc":false,"ingr":["prednisolone"],"rt":["oral"],"combo":false,"liq":[{"mg":5,"ml":5},{"mg":15,"ml":5}],"sol":[{"mg":5},{"mg":20}],"rules":[{"k":"kg_day","lo":1,"hi":2,"f":1,"md":60,"p":"peds","c":"h","t":"Pediatric (acute asthma exacerbation): 1 to 2 mg/kg/day as a single daily dose or divided twice daily for 3 to 5 days (maximum 60 mg/day)."}],"peds":"Acute asthma exacerbation: 1-2 mg/kg/day (max 60 mg/day) in 1-2 divided doses for 3-5 days. Anti-inflammatory: 0.14-2 mg/kg/day.","adult":"Adults: 5 to 60 mg/day depending on condition; take with food in the morning.","dose":"Prednisolone oral solution (5 mg/5 mL or 15 mg/5 mL). Take with food to minimize gastric irritation.","pu":"Monitor growth with prolonged systemic corticosteroid therapy.","boxed":"","src":{"set":"starter-ref","eff":"20261228","n":1}}}}};
@@ -512,9 +569,33 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
     };
   }
 
+  /* ===== خطوات الحاسبة ===== */
+  var stepNo = 1;
+  function goStep(n) {
+    n = Number(n);
+    $$('.step').forEach(function (s) {
+      s.classList.toggle('back', n < stepNo);
+      s.classList.toggle('on', Number(s.getAttribute('data-s')) === n);
+    });
+    stepNo = n;
+    setSeg('steps', n);
+    $('#bar').style.width = ((n - 1) * 25) + '%';
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (b) goStep(b.getAttribute('data-go'));
+  });
+  $('#steps').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-v]');
+    if (!b) return;
+    if (b.getAttribute('data-v') === '4') calculate(e, false); else goStep(b.getAttribute('data-v'));
+  });
+
   /* ===== التنقل ===== */
   function switchView(v) {
     setSeg('dock', v);
+    $('#dock').style.setProperty('--i', ['calc', 'drugs', 'mine'].indexOf(v));
     if (state.view === v) return;
     state.view = v;
     $$('.view').forEach(function (s) { s.classList.toggle('on', s.id === 'v-' + v); });
@@ -629,7 +710,7 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
 
   function showSource(t) {
     $('#ssrc').textContent = t || '';
-    $('#ssrc').hidden = !t;
+    $('#srcbox').hidden = !t;
   }
 
   /* إزالة كل ما عبّأه دواء سابق حتى لا تُطبّق جرعته أو حدوده على دواء آخر */
@@ -686,7 +767,12 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
     var maxV = scales[scales.length - 1];
     for (var i = 0; i < scales.length; i++) if (ml <= scales[i] * 0.92) { maxV = scales[i]; break; }
     var ratio = Math.max(0.04, Math.min(1, ml / maxV));
-    $('#liq').style.transform = 'translateY(' + Math.round((1 - ratio) * 122) + 'px)';
+    var liq = $('#liq');
+    liq.style.transition = 'none';
+    liq.style.transform = 'translateY(122px)';
+    liq.getBoundingClientRect();
+    liq.style.transition = '';
+    liq.style.transform = 'translateY(' + Math.round((1 - ratio) * 122) + 'px)';
     var marks = '';
     for (var k = 1; k <= 4; k++) {
       var f = k / 4, y = 152 - f * 122, xR = 94 + f * 9;
@@ -767,7 +853,7 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
 
     if (!silent) {
       saveHistory(r);
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      goStep(4);
     }
   }
 
@@ -786,6 +872,8 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
         toast('يرجى إدخال: ' + r.miss.join('، '));
         var map = { 'الوزن': '#w', 'الطول': '#h', 'التركيز': state.form === 'liq' ? '#cmg' : '#ust' };
         var inp = $(map[r.miss[0]] || '#val');
+        goStep(inp.closest('.step').getAttribute('data-s'));
+        switchView('calc');
         inp.focus();
         inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -807,14 +895,31 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
   var dbFilter = 'all', dbShown = 50;
   var DB_FILTERS = [{ v: 'all', l: 'الكل' }, { v: 'liq', l: 'شراب' }, { v: 'sol', l: 'أقراص' }];
 
+  /* أدوية FDA المدمجة داخل الملف (مضغوطة) حتى تعمل بدون إنترنت وعند مشاركة الملف */
+  var bundle = null;
+  function loadBundle() {
+    if (bundle) return bundle;
+    var raw = $('#fdadata').textContent.trim();
+    if (!raw || !window.DecompressionStream) return (bundle = Promise.resolve(null));
+    var bytes = Uint8Array.from(atob(raw), function (c) { return c.charCodeAt(0); });
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    bundle = new Response(stream).json().then(function (b) {
+      Object.keys(b.chunks).forEach(function (c) { dbChunks[c] = b.chunks[c]; });
+      return b.index;
+    }).catch(function () { toast('تعذّر فتح الأدوية المدمجة'); return null; });
+    return bundle;
+  }
+
   /* الأدوية المراجَعة المضمّنة تبقى دائماً، وتُضاف إليها أدوية data/ إن وُجدت */
   function ensureDB() {
     if (dbIndex || dbLoading) { if (dbIndex) renderDrugList(); return; }
     var local = (window.JOR_DB && window.JOR_DB.index) || { drugs: [] };
     dbLoading = true;
     $('#dstat').textContent = 'جارٍ تحميل دليل الأدوية...';
-    fetch('data/index.json')
-      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    loadBundle()
+      .then(function (b) {
+        return b || fetch('data/index.json').then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
+      })
       .then(function (data) {
         var have = {};
         local.drugs.forEach(function (d) { have[d.g.toLowerCase()] = 1; });
@@ -844,7 +949,7 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
     $('#dstat').textContent = rows.length ? 'عدد الأدوية: ' + rows.length : '';
     if (!rows.length) { list.innerHTML = '<div class="dbempty">لا توجد نتائج. جرّب الاسم العلمي، أو احسب يدوياً من تبويب الحاسبة.</div>'; return; }
     var html = rows.slice(0, dbShown).map(function (d) {
-      return '<button type="button" class="drow" data-id="' + esc(d.id) + '" data-c="' + esc(d.c) + '">' +
+      return '<button type="button" style="--n:' + Math.min(rows.indexOf(d), 10) + '" class="drow" data-id="' + esc(d.id) + '" data-c="' + esc(d.c) + '">' +
         '<div class="m"><b>' + esc(d.g) + '</b><small>' + esc((d.b || []).join(', ') || '—') + '</small></div>' +
         '<svg class="ic"><use href="#i-chev"/></svg></button>';
     }).join('');
@@ -861,6 +966,10 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
   }
 
   function getDrug(id, c) {
+    return loadBundle().then(function () { return findOrFetch(id, c); });
+  }
+
+  function findOrFetch(id, c) {
     var d = localDrug(id) || (dbChunks[c] && dbChunks[c][id]);
     if (d) return Promise.resolve(d);
     return fetch('data/chunks/' + encodeURIComponent(c) + '.json')
@@ -914,6 +1023,7 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
     showSource(rule.t);
     closeSheet();
     switchView('calc');
+    goStep(E.num($('#w').value) > 0 ? 2 : 1);
     toast('تم تطبيق قاعدة ' + d.g);
     maybeLiveCalc();
   }
@@ -976,7 +1086,7 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
       } else {
         $('#ust').value = d.sol[Number(ss.getAttribute('data-ss'))].mg;
       }
-      updateFormUI(); renderSelectedDrug(); closeSheet(); switchView('calc'); maybeLiveCalc();
+      updateFormUI(); renderSelectedDrug(); closeSheet(); switchView('calc'); goStep(E.num($('#w').value) > 0 ? 2 : 1); maybeLiveCalc();
       toast(sl ? 'تم ضبط التركيز' : 'تم ضبط عيار القرص');
     };
 
@@ -1025,6 +1135,7 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
       if (!t) return;
       applySnapshot(t);
       switchView('calc');
+      goStep(1);
       toast('تم تحميل قالب «' + t.name + '»');
     };
   }
@@ -1126,6 +1237,7 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
       applySnapshot(item.snap);
       switchView('calc');
       calculate(null, true);
+      goStep(state.lastRes ? 4 : 1);
       toast('تمت استعادة الحساب');
     };
   }
@@ -1159,7 +1271,7 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
     hideResult();
     updateAgeBadge();
     updateAdvSummary();
-    window.scrollTo(0, 0);
+    goStep(1);
     toast('جاهز لمريض جديد', 'تراجع', function () {
       old.forEach(function (x) { $(x[0]).value = x[1]; });
       state.calculated = had;
@@ -1172,6 +1284,8 @@ window.JOR_DB = {"index":{"v":1,"built":"2026-12-28","count":14,"source":"Starte
   renderSteps();
   updateFormUI();
   renderSelectedDrug();
+  $('#again').addEventListener('click', function () { $('#newpt').click(); });
+  setTimeout(function () { $('#intro').remove(); }, 1700);
 
   $('#go').addEventListener('click', function (e) { calculate(e, false); });
 
