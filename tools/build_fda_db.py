@@ -5,10 +5,10 @@
 والصيدلاني يُدخل الجرعة بنفسه. العيارات تؤخذ للأدوية ذات المادة الواحدة فقط،
 لأن عيار المركّب لا يصلح للحساب مباشرة.
 """
-import argparse, io, json, os, pathlib, re, shutil, urllib.request, zipfile
+import argparse, base64, gzip, io, json, os, pathlib, re, shutil, subprocess, urllib.request, zipfile
 
 INDEX_URL = os.environ.get('OPENFDA_INDEX', 'https://api.fda.gov/download.json')
-TEXT_LIMIT = 3000
+TEXT_LIMIT = 1800
 TYPES = ('HUMAN PRESCRIPTION DRUG', 'HUMAN OTC DRUG')
 
 
@@ -57,6 +57,7 @@ def main():
     ap.add_argument('--out', default='data')
     ap.add_argument('--limit', type=int, default=0, help='0 = كل الأدوية')
     ap.add_argument('--min', type=int, default=500, help='يفشل إن كانت النتيجة أقل من هذا')
+    ap.add_argument('--html', default='', help='الملف الذي تُدمج فيه الأدوية')
     a = ap.parse_args()
     files = json.loads(fetch(INDEX_URL))['results']['drug']
 
@@ -127,6 +128,23 @@ def main():
     built = max(best[k]['data']['src']['eff'] for k in keys)
     dump(out / 'index.json', {'v': 1, 'built': built, 'count': len(index), 'source': 'openFDA', 'drugs': index})
     print(f'تم: {len(index)} دواء في {out}/')
+    embed(pathlib.Path(a.html or out.resolve().parent / 'index.html'),
+          {'index': {'built': built, 'drugs': index}, 'chunks': chunks})
+
+
+def embed(page, bundle):
+    """يدمج كل الأدوية مضغوطة داخل index.html ليعمل بدون إنترنت وعند مشاركته."""
+    raw = json.dumps(bundle, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode()
+    packed = base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode()
+    html = page.read_text(encoding='utf-8')
+    html, n = re.subn(r'(<script id="fdadata" type="text/plain">).*?(</script>)',
+                      lambda m: m[1] + packed + m[2], html, count=1, flags=re.S)
+    if not n:
+        raise SystemExit('index.html قديم: لا يوجد فيه مكان لدمج الأدوية.')
+    page.write_text(html, encoding='utf-8')
+    print(f'دُمجت الأدوية في {page.name}: حجمه {page.stat().st_size / 1e6:.1f} ميغابايت')
+    if os.environ.get('GITHUB_ACTIONS'):
+        subprocess.run(['git', 'add', str(page)], check=True)
 
 
 if __name__ == '__main__':
